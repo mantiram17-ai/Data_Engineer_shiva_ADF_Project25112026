@@ -20,6 +20,12 @@
 		"AzureDataLakeStorage5_accountKey": {
 			"value": ""
 		},
+		"AzureDataLakeStorage6_accountKey": {
+			"value": ""
+		},
+		"AzureSqlDatabase1_password": {
+			"value": ""
+		},
 		"linkedService1_connectionString": {
 			"value": ""
 		},
@@ -37,6 +43,18 @@
 		},
 		"AzureDataLakeStorage5_properties_typeProperties_url": {
 			"value": "https://adlsshiva2026.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage6_properties_typeProperties_url": {
+			"value": "https://adlsshiva2026.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "mantishivaram.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "shivasqldbserver"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "manti"
 		},
 		"containerUri": {
 			"value": ""
