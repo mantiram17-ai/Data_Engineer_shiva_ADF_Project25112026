@@ -1,0 +1,60 @@
+{
+	"name": "dataflow1",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DelimitedText4",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DelimitedText5",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          EMP_ID as string,",
+				"          EMP_NAME as string,",
+				"          DEPARTMENT as string,",
+				"          SALARY as integer,",
+				"          CITY as string,",
+				"          JOIN_DATE as string,",
+				"          EMAIL as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 derive(EMP_ID = toInteger(EMP_ID),",
+				"          sumnameanddept = concat(EMP_NAME, DEPARTMENT),",
+				"          bonus = toInteger(SALARY)*0.01,",
+				"          EMP_NAME = upper(EMP_NAME),",
+				"          year = year(toDate(JOIN_DATE, \"dd-mmm-yyyy\")),",
+				"          dateadd = addDays(toDate(JOIN_DATE),30),",
+				"          status = iif(SALARY>=400000, \"high\", \"low\"),",
+				"          today = currentTimestamp()) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}
