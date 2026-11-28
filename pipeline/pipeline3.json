@@ -53,6 +53,10 @@
 							"schema_name": {
 								"value": "@pipeline().parameters.schema",
 								"type": "Expression"
+							},
+							"user": {
+								"value": "@pipeline().parameters.user_name",
+								"type": "Expression"
 							}
 						}
 					}

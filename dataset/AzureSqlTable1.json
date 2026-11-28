@@ -3,13 +3,29 @@
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureSqlDatabase1",
-			"type": "LinkedServiceReference"
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"u_name": {
+					"value": "@dataset().user",
+					"type": "Expression"
+				},
+				"P_word": {
+					"value": "@dataset().pword",
+					"type": "Expression"
+				}
+			}
 		},
 		"parameters": {
 			"table_name": {
 				"type": "string"
 			},
 			"schema_name": {
+				"type": "string"
+			},
+			"user": {
+				"type": "string"
+			},
+			"pword": {
 				"type": "string"
 			}
 		},
