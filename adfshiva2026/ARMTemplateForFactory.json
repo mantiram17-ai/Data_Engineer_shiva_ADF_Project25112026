@@ -731,7 +731,7 @@
 						"          DEPARTMENT as string,",
 						"          SALARY as integer,",
 						"          CITY as string,",
-						"          JOIN_DATE as string,",
+						"          JOIN_DATE as date,",
 						"          EMAIL as string",
 						"     ),",
 						"     allowSchemaDrift: true,",
@@ -741,8 +741,8 @@
 						"          sumnameanddept = concat(EMP_NAME, DEPARTMENT),",
 						"          bonus = toInteger(SALARY)*0.01,",
 						"          EMP_NAME = upper(EMP_NAME),",
-						"          year = year(toDate(JOIN_DATE, \"dd-mmm-yyyy\")),",
-						"          dateadd = addDays(toDate(JOIN_DATE),30),",
+						"          year = year(JOIN_DATE),",
+						"          dateadd = addDays(JOIN_DATE,30),",
 						"          status = iif(SALARY>=400000, \"high\", \"low\"),",
 						"          today = currentTimestamp()) ~> derivedColumn1",
 						"derivedColumn1 sink(allowSchemaDrift: true,",
@@ -758,6 +758,39 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/DelimitedText4')]",
 				"[concat(variables('factoryId'), '/datasets/DelimitedText5')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/pipeline2')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "derived column",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "derived column",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/derived column')]"
 			]
 		}
 	]
