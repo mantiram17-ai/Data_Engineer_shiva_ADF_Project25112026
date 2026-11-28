@@ -23,9 +23,6 @@
 		"AzureDataLakeStorage6_accountKey": {
 			"value": ""
 		},
-		"AzureSqlDatabase1_password": {
-			"value": ""
-		},
 		"linkedService1_connectionString": {
 			"value": ""
 		},
@@ -54,7 +51,7 @@
 			"value": "shivasqldbserver"
 		},
 		"AzureSqlDatabase1_properties_typeProperties_userName": {
-			"value": "manti"
+			"value": "@{linkedService().u_name}"
 		}
 	}
 }
