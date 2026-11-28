@@ -24,6 +24,9 @@
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "aggregate1"
 				}
 			],
 			"scriptLines": [
@@ -47,7 +50,11 @@
 				"          dateadd = addDays(JOIN_DATE,30),",
 				"          status = iif(SALARY>=400000, \"high\", \"low\"),",
 				"          today = currentTimestamp()) ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"derivedColumn1 aggregate(groupBy(DEPARTMENT,",
+				"          CITY),",
+				"     SALARY = sum(SALARY),",
+				"          bonus = max(bonus)) ~> aggregate1",
+				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     umask: 0022,",
 				"     preCommands: [],",
