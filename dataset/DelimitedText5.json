@@ -10,6 +10,10 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat('file','_','name','_',utcNow('dd-mmm-yyyy'),'.csv')",
+					"type": "Expression"
+				},
 				"fileSystem": "nov28"
 			},
 			"columnDelimiter": ",",
