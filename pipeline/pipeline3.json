@@ -49,6 +49,10 @@
 							"table_name": {
 								"value": "@pipeline().parameters.table",
 								"type": "Expression"
+							},
+							"schema_name": {
+								"value": "@pipeline().parameters.schema",
+								"type": "Expression"
 							}
 						}
 					}
