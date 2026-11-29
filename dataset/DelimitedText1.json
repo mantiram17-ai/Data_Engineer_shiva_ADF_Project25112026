@@ -10,13 +10,16 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "employee.csv",
-				"fileSystem": "inputfiles"
+				"fileName": {
+					"value": "@concat('transactions','_',utcNow('DD-MM-YYYY'),'.csv')",
+					"type": "Expression"
+				},
+				"fileSystem": "landing"
 			},
-			"columnDelimiter": ",",
+			"columnDelimiter": "|",
 			"escapeChar": "\\",
 			"firstRowAsHeader": true,
-			"quoteChar": "\""
+			"quoteChar": ""
 		},
 		"schema": []
 	}
