@@ -27,6 +27,9 @@
 				},
 				{
 					"name": "aggregate1"
+				},
+				{
+					"name": "window1"
 				}
 			],
 			"scriptLines": [
@@ -54,7 +57,8 @@
 				"          CITY),",
 				"     SALARY = sum(SALARY),",
 				"          bonus = max(bonus)) ~> aggregate1",
-				"aggregate1 sink(allowSchemaDrift: true,",
+				"aggregate1 window() ~> window1",
+				"window1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     umask: 0022,",
 				"     preCommands: [],",
