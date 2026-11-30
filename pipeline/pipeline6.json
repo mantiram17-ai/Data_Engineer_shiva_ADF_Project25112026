@@ -56,12 +56,12 @@
 							"userProperties": [],
 							"typeProperties": {
 								"expression": {
-									"value": "@activity('Get Metadata1').output.exists",
+									"value": "@bool(activity('Get Metadata1').output.exists)",
 									"type": "Expression"
 								},
 								"ifFalseActivities": [
 									{
-										"name": "Set variable2",
+										"name": "v2_false",
 										"type": "SetVariable",
 										"dependsOn": [],
 										"policy": {
@@ -73,11 +73,27 @@
 											"variableName": "file_exist",
 											"value": "false"
 										}
+									},
+									{
+										"name": "Wait1",
+										"type": "Wait",
+										"dependsOn": [
+											{
+												"activity": "v2_false",
+												"dependencyConditions": [
+													"Succeeded"
+												]
+											}
+										],
+										"userProperties": [],
+										"typeProperties": {
+											"waitTimeInSeconds": 120
+										}
 									}
 								],
 								"ifTrueActivities": [
 									{
-										"name": "Set variable1",
+										"name": "v1_true",
 										"type": "SetVariable",
 										"dependsOn": [],
 										"policy": {
@@ -87,17 +103,83 @@
 										"userProperties": [],
 										"typeProperties": {
 											"variableName": "file_exist",
-											"value": {
-												"value": "@activity('Get Metadata1').output.exists",
-												"type": "Expression"
-											}
+											"value": "true"
 										}
+									},
+									{
+										"name": "Copy data1",
+										"type": "Copy",
+										"dependsOn": [
+											{
+												"activity": "v1_true",
+												"dependencyConditions": [
+													"Succeeded"
+												]
+											}
+										],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "DelimitedTextSource",
+												"storeSettings": {
+													"type": "AzureBlobFSReadSettings",
+													"recursive": true,
+													"wildcardFileName": {
+														"value": "@activity('Get Metadata1').output.itemType",
+														"type": "Expression"
+													},
+													"enablePartitionDiscovery": false
+												},
+												"formatSettings": {
+													"type": "DelimitedTextReadSettings"
+												}
+											},
+											"sink": {
+												"type": "DelimitedTextSink",
+												"storeSettings": {
+													"type": "AzureBlobFSWriteSettings"
+												},
+												"formatSettings": {
+													"type": "DelimitedTextWriteSettings",
+													"quoteAllText": true,
+													"fileExtension": ".txt"
+												}
+											},
+											"enableStaging": false,
+											"translator": {
+												"type": "TabularTranslator",
+												"typeConversion": true,
+												"typeConversionSettings": {
+													"allowDataTruncation": true,
+													"treatBooleanAsNumber": false
+												}
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "DelimitedText8",
+												"type": "DatasetReference"
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "DelimitedText9",
+												"type": "DatasetReference"
+											}
+										]
 									}
 								]
 							}
 						}
 					],
-					"timeout": "0.00:02:00"
+					"timeout": "0.00:15:00"
 				}
 			}
 		],
