@@ -131,10 +131,7 @@
 												"storeSettings": {
 													"type": "AzureBlobFSReadSettings",
 													"recursive": true,
-													"wildcardFileName": {
-														"value": "@activity('Get Metadata1').output.itemType",
-														"type": "Expression"
-													},
+													"wildcardFileName": "*",
 													"enablePartitionDiscovery": false
 												},
 												"formatSettings": {
