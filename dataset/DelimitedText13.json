@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileSystem": "dec01"
+				"fileSystem": "nov28"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
