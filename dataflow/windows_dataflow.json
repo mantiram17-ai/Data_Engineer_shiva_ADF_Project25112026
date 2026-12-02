@@ -31,7 +31,7 @@
 			],
 			"scriptLines": [
 				"source(output(",
-				"          EMP_ID as short,",
+				"          EMP_ID as integer,",
 				"          EMP_NAME as string,",
 				"          DEPARTMENT as string,",
 				"          SALARY as integer,",
