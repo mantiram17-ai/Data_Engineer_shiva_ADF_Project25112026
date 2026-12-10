@@ -1,5 +1,5 @@
 {
-	"name": "pipeline8",
+	"name": "cp_delete",
 	"properties": {
 		"activities": [
 			{
@@ -30,6 +30,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
