@@ -1,0 +1,25 @@
+{
+	"name": "Binary1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage40",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dfile": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": {
+					"value": "@dataset().dfile",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}

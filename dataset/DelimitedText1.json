@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"n": {
+			"d_file": {
 				"type": "string"
 			}
 		},
@@ -15,11 +15,10 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": {
-					"value": "@dataset().n",
+				"fileSystem": {
+					"value": "@dataset().d_file",
 					"type": "Expression"
-				},
-				"fileSystem": "nov30"
+				}
 			},
 			"columnDelimiter": "|",
 			"escapeChar": "\\",

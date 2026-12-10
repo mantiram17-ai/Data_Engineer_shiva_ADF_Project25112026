@@ -91,7 +91,7 @@
 						"referenceName": "DelimitedText1",
 						"type": "DatasetReference",
 						"parameters": {
-							"n": {
+							"d_file": {
 								"value": "@concat('file','_',variables('a'),'.csv')",
 								"type": "Expression"
 							}
